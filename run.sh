@@ -1,8 +1,10 @@
-# Mensagem de boot
-printf "\033[93mIniciando sistema, aguarde...\033[0m"
+#!/usr/bin/env bash
+set -o pipefail
 
-# Importa o requisito
-source src/Initialize/index.sh
+NYX_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
-# Inicializa o script
-initialize
+for module in "$NYX_ROOT"/lib/*.sh "$NYX_ROOT"/commands/*.sh; do
+    source "$module"
+done
+
+main "$@"

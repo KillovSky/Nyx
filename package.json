@@ -1,16 +1,16 @@
 {
   "name": "nyx",
-  "version": "1.0.0",
-  "build_date": "08-09-2024",
+  "version": "2.0.0",
+  "build_date": "27-12-2026",
   "build_name": "snail",
   "private": true,
-  "description": "O Projeto Nyx é um plugin opcional desenvolvido em Shell Scripting para o Projeto Íris. Este plugin possibilita a implementação de todas as funcionalidades Bash, incluindo o uso de programas como hacking, APT ou demais sistemas (desde que respeite o limite de caracteres do WhatsApp ~ 65K).",
+  "description": "Plugin em Shell para a Iris 2.0: recebe mensagens por Socket.IO e usa os recursos da Iris pela API REST.",
   "main": "run.sh",
   "scripts": {
     "start": "bash run.sh"
   },
   "author": "KillovSky",
-  "documentation": "https://github.com/KillovSky/Nyx/wiki",
+  "documentation": "https://github.com/KillovSky/Nyx/tree/main/docs",
   "homepage": "https://github.com/KillovSky/Nyx",
   "repository": {
     "type": "git",
@@ -38,6 +38,6 @@
   ],
   "devDependencies": {},
   "directories": {
-    "src": "src"
+    "doc": "docs"
   }
 }

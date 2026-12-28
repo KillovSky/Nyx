@@ -1,85 +1,78 @@
-<p align="center">
-    <h1 align="center">Projeto Nyx</h1>
-    <a href="https://github.com/KillovSky/Nyx/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/KillovSky/Nyx?color=blue&label=License&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx"><img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/KillovSky/Nyx?label=Size%20%28With%20.git%20folder%29&style=flat-square"></a>
-    <a href="https://api.github.com/repos/KillovSky/Nyx/languages"><img alt="GitHub Languages" src="https://img.shields.io/github/languages/count/KillovSky/Nyx?label=Code%20Languages&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx/blob/main/.github/CHANGELOG.md"><img alt="GitHub Version" src="https://img.shields.io/github/package-json/v/KillovSky/Nyx?label=Latest%20Version&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx/blob/main/.github/CHANGELOG.md"><img alt="Project Codename" src="https://img.shields.io/github/package-json/build_name/KillovSky/Nyx?label=Latest%20Codename"></a>
-    <a href="https://github.com/KillovSky/Nyx/blob/main/.github/CHANGELOG.md"><img alt="Last Update" src="https://img.shields.io/github/package-json/build_date/KillovSky/Nyx?label=Latest%20Update"></a>
-    <a href="https://github.com/KillovSky/Nyx/commits/main"><img alt="GitHub Commits" src="https://img.shields.io/github/commit-activity/y/KillovSky/Nyx?label=Commits&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx/stargazers/"><img title="GitHub Stars" src="https://img.shields.io/github/stars/KillovSky/Nyx?label=Stars&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx/network/members"><img title="GitHub Forks" src="https://img.shields.io/github/forks/KillovSky/Nyx?label=Forks&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx/watchers"><img title="GitHub Watchers" src="https://img.shields.io/github/watchers/KillovSky/Nyx?label=Watchers&style=flat-square"></a>
-    <a href="http://isitmaintained.com/project/KillovSky/Nyx"><img alt="Issue Resolution" src="http://isitmaintained.com/badge/resolution/KillovSky/Nyx.svg"></a>
-    <a href="http://isitmaintained.com/project/KillovSky/Nyx"><img alt="Open Issues" src="http://isitmaintained.com/badge/open/KillovSky/Nyx.svg"></a>
-    <a href="https://hits.seeyoufarm.com"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2FKillovSky%2FNyx&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Views&edge_flat=false"/></a>
-    <a href="https://github.com/KillovSky/Nyx/pulls"><img alt="Pull Requests" src="https://img.shields.io/github/issues-pr/KillovSky/Nyx?label=Pull%20Requests&style=flat-square"></a>
-    <a href="https://github.com/KillovSky/Nyx/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/KillovSky/Nyx?label=Contribuidores&style=flat-square"></a>
-</p>
+# Nyx
 
-# O que é?
-
-O Projeto Nyx é um plugin opcional desenvolvido em Shell Scripting para o [Projeto Íris](https://github.com/KillovSky/Iris). Este plugin possibilita a implementação de todas as funcionalidades Bash, incluindo o uso de programas CLI, como os de hacking, APT ou similares (desde que a saida respeite o limite de caracteres de +- ~65K). Com isso, a Nyx elimina a necessidade de modificar o código principal da Íris ou de aprender Node.js (JavaScript) para realizar alterações.
+Plugin em Shell para a [Iris](https://github.com/KillovSky/Iris) 2.0. Roda em um processo separado e usa os recursos da Iris pela rede: recebe as mensagens por Socket.IO e age pela API REST. Não é preciso alterar o código da Iris.
 
 ## Requisitos
 
-Para garantir o correto funcionamento do Projeto Nyx, o Projeto Íris deve estar ativo. A versão atual do Projeto Nyx é beta e foi desenvolvida rapidamente para fins de aprendizado, podendo conter erros menores.
+- Bash 5 ou superior, `curl`, `jq` 1.6 ou superior e [websocat](https://github.com/vi/websocat) 1.13.
+- Iris 2.0 em execução, com o plugin `iris/terminal` ativo (porta HTTP 3000 por padrão).
 
-1. **Bash**:
-   - É recomendada a versão mais recente do Bash.
-2. **Projeto Íris**:
-   - Deve estar instalada e em execução.
-3. **Dependências do Projeto Íris**:
-   - Instale todas as dependências necessárias do Projeto Íris para assegurar o correto funcionamento da Nyx.
-4. **Websocat**:
-    - **VITAL** para o funcionamento do sistema: [GitHub ~ vi/websocat](https://github.com/vi/websocat)
-5. **JQ**:
-    - **VITAL** para o funcionamento do sistema: [Website ~ jqlang.github.io/jq](https://jqlang.github.io/jq/)
+## Instalação
 
-Instale o 4 e 5 na path do sistema, assim Nyx conseguirá as usar para iniciar sem problemas.
-    - Se não souber como inserir na path, procure por tutoriais ou use o tutorial do [Projeto Íris](https://github.com/KillovSky/Iris/wiki/%F0%9F%96%A5%EF%B8%8F-Instalar-no-Windows#%EF%B8%8F-path) para ter uma **IDEIA BASE NO WINDOWS**.
+1. Em `settings/config.json`, preencha `commands.owners` com o seu número (DDI e DDD, só dígitos).
+2. Informe a senha da Iris (`secretKey`) pela variável `IRIS_PASSWORD`. Se o usuário não for `User`, defina também `IRIS_USERNAME`.
+3. Instale e execute:
 
-## Execução
+```bash
+export IRIS_PASSWORD='sua-senha'
+bash run.sh
+```
 
-Após a instalação das dependências, você pode executar o Projeto Nyx de duas maneiras:
+Envie `!shping` em um chat para testar.
 
-1. **Usando Bash**:
-   - Para executar o Projeto Nyx diretamente, utilize o seguinte comando:
-     ```bash
-     bash run.sh
-     ```
+## Comandos
 
-    - Alternativamente:
-     ```bash
-     chmod +x run.sh
-     ./run.sh
-     ```
+| Comando | O que faz |
+|---|---|
+| `!shmenu` | Lista os comandos |
+| `!shping` | Reage e responde |
+| `!shenv` | Mostra os dados da mensagem |
+| `!shgrupo` | Resumo do grupo |
+| `!shapi <ação> {json}` | Qualquer ação do catálogo (dono) |
+| `!evalsh <código>` | Executa e escreve só no terminal (dono, `permissions.eval`) |
+| `!runcode <código>` | Executa código (dono, `permissions.eval`) |
 
-2. **Usando NPM**:
-   - Se preferir, você também pode iniciar a Nyx via NPM com o seguinte comando:
-     ```bash
-     npm start
-     ```
-   - Isso executará o script bash diretamente através do NPM.
+Os comandos de dono exigem que o remetente esteja em `commands.owners`. Em grupos que usam LID, cadastre o número do LID (veja `senderId` em `!shenv`).
 
-## Modificação
+## Criando um comando
 
-Para modificar o Projeto Nyx, a maneira mais simples é através do sistema de cases que você encontrará na pasta `src/Commands/Cases`. Você encontrará exemplos de comandos que podem ser usados como base para criar novas funcionalidades.
+```bash
+# commands/general.sh
+cmd_hello() {
+    reply "$1" "Olá, $(field "$1" senderName)!"
+}
+register ola cmd_hello
+```
 
-Todos os parâmetros do Projeto Íris estão acessíveis via `$(jq -r '.NomeDaVariavel' <<< "$env")`, permitindo que você utilize as funcionalidades do Projeto Íris em seu código bash, mas esteja atento a sintaxe dele, que pode ser um pouco dificil para iniciantes.
+Qualquer recurso da Iris é uma chamada do catálogo:
 
-## Detalhes Adicionais
+```bash
+api presence "$(jq -c '{chatId, presence: "composing"}' <<<"$1")"
+```
 
-**Informações da Versão**:
-- **Codinome**: SNAIL
-- **Versão**: v1.0.0
-- **Tipo**: BETA
-- **Erros**: Nenhum bug grave detectado
-- **Data de Lançamento**: 08/09/2024
-- **Observações**: Esta versão pode apresentar problemas menores não graves devido à ausência de alguns parâmetros opcionais ainda não integrados no Projeto Íris. Atualizações futuras do Projeto Íris resolverão essas questões, garantindo a integração completa e o funcionamento adequado dos parâmetros. Não será necessário reinstalar a Nyx para aplicar essas atualizações, pois os parâmetros já estarão incorporados nas futuras versões da Íris, e nenhuma intervenção adicional será necessária no Projeto Nyx, a menos que haja novas atualizações da mesma.
+As ações, os campos de cada mensagem e as opções de configuração estão em [docs/PARAMETROS.md](docs/PARAMETROS.md). O funcionamento da conexão está em [docs/PROTOCOLO.md](docs/PROTOCOLO.md).
 
-## Desenvolvimento Futuro
+## Segurança
 
-Mais novidades poderão chegar em breve! Fique atento às atualizações e acompanhe as redes sociais para mais informações!
+- Ações que alteram grupos, contas ou configuração ficam bloqueadas até `permissions.admin`.
+- `permissions.exec` libera um shell **no servidor da Iris**; `permissions.eval` libera a execução de código na máquina do plugin. Ligue somente se precisar.
+- Fora de `localhost`, use HTTPS.
 
-Obrigado pelo seu interesse e apoio! Vamos continuar evoluindo juntos a um open-source melhor! ❤️
+## Estrutura
+
+```
+run.sh               ponto de entrada
+lib/                 configuração, API, eventos, mensagem e despacho
+commands/            comandos
+settings/            configuração e catálogo de ações
+docs/                referência
+```
+
+## Limitações
+
+- As mensagens são tratadas uma por vez. Um comando com mais de 60 s faz a Iris derrubar a conexão.
+- O `websocat` recebe a sessão como argumento, visível a outros usuários da máquina em `ps`. Evite servidores compartilhados.
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
